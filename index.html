@@ -1,0 +1,77 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>体检智能助手</title><link rel="icon" href="assistant.svg"><style>
+*{box-sizing:border-box}body{--blue:#335df6;--ink:#142844;--soft:#50627e;--line:#dae5f2;--copy:17px;margin:0;font:var(--copy)/1.6 "PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#ebf0f7}body.big{--copy:20px;font-size:20px}
+button,input,textarea{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.16s;border-radius:9px;flex-shrink:0}
+button:disabled{cursor:default}button:hover:not(:disabled),button.on{color:#224edb;background:#eaf1ff}button:focus-visible,summary:focus-visible{outline:3px solid #345af4;outline-offset:2px}
+button:active:not(:disabled){transform:translateY(1px)}svg{flex:none;display:inline-block;vertical-align:middle}
+[hidden]{display:none!important}
+#app{width:min(524px,calc(100vw - 24px));height:min(832px,calc(100dvh - 36px));position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:white;box-shadow:0 22px 66px #25477720,0 3px 13px #1b407314;display:flex;flex-direction:column;border-radius:19px;overflow:hidden}
+#app.full{inset:0;transform:none;width:100%;height:100dvh;border-radius:0}
+header{background:white;display:flex;align-items:center;padding:0 15px 0 22px;gap:2px;border-bottom:1px solid var(--line);min-height:64px;z-index:3;user-select:none;touch-action:none;cursor:move}
+header strong{display:flex;align-items:center;gap:9px;white-space:nowrap;font-size:19px;letter-spacing:.2px;margin-right:auto}
+header button,.square{width:40px;height:40px;color:#384d6d}header i{height:18px;width:1px;background:var(--line);margin:0 5px}
+header .type{font:500 19px 'PingFang SC',sans-serif;gap:0}header small{font-size:15px;margin-top:-5px}
+main{display:flex;min-height:0;flex:1;position:relative}section{min-width:0;position:relative;flex:1;display:flex;flex-direction:column;background:linear-gradient(180deg,#f5f9ff,white 55%,#f5f9ff)}
+.home section{background:radial-gradient(ellipse 80% 38% at 95% 0%,#cfebff,transparent),radial-gradient(ellipse 80% 34% at 0 4%,#dbe6ff,transparent),linear-gradient(#eff6ff,#f7fbff 46%,#edf4ff)}
+#stream{overflow:auto;overflow-x:hidden;min-height:0;flex:1;scrollbar-width:thin;scrollbar-color:#bacce0 transparent}
+#welcome{margin:auto;max-width:620px;position:relative;display:flex;flex-direction:column;justify-content:center;padding:22px 28px 25px;min-height:100%}
+#hero{text-align:center;position:relative;isolation:isolate}
+#waves{position:absolute;top:-18px;left:50%;transform:translateX(-50%);width:112%;height:166px;pointer-events:none;z-index:-1}
+#hero img{width:150px;display:block;margin:auto;filter:drop-shadow(0 10px 12px #2b6bf524);animation:hello .6s ease-out}
+@keyframes hello{from{opacity:0;transform:translateY(9px) scale(.95)}}
+h1{font-size:28px;letter-spacing:.2px;line-height:1.4;margin:16px 0 8px;font-weight:600}#hero p{font-size:max(16px, .93em);margin:0;color:var(--soft)}
+#suggest{margin-top:36px}.row{display:flex;align-items:center;gap:8px}
+#suggest>.row{margin-bottom:11px;justify-content:space-between;font-size:16px;color:#3c5373;font-weight:500}
+#suggest>.row button{height:32px;font-size:15px;color:#455f82}
+#examples{display:grid;gap:12px}.example{width:100%;text-align:left;justify-content:flex-start;gap:15px;font-weight:500;font-size:1.04em;min-height:72px;padding:10px 17px 10px 15px;background:#fffffff2;box-shadow:0 4px 12px #264b8707;border:1px solid #dfe9f7;border-radius:14px}
+.example:hover:not(:disabled){transform:translateY(-2px);background:white;border-color:#a8c2ff;box-shadow:0 6px 20px #264b8712}
+.example>svg{margin-left:auto;color:#687e9b}.ico{display:grid;place-items:center;flex:none;width:41px;height:41px;color:#2f62f7;background:#ebf1ff;border-radius:11px}.example:nth-child(2) .ico{background:#e3f6f4;color:#00887f}.example:nth-child(3) .ico{background:#edf1ff;color:#5064ce}
+footer{width:100%;margin:0 auto;max-width:900px;padding:9px 22px 14px}
+#composer{background:white;border:1.4px solid #9bb6fb;border-radius:17px;box-shadow:0 6px 24px #315fd815;padding:14px 14px 12px}
+#composer:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px #365fff14}
+textarea{display:block;resize:none;outline:0;width:100%;border:0;background:transparent;padding:0 3px;height:61px;line-height:1.5}textarea::placeholder{color:#677791}
+#tools{gap:3px;position:relative;font-size:15px;color:#415777}
+#tools button{min-height:40px;padding:0 7px}#tools .submit,.primary{font-size:16px;padding:0 17px;background:var(--blue);color:white;font-weight:500;margin-left:auto;border-radius:10px;min-height:42px}
+.primary:hover:not(:disabled),#tools .submit:hover:not(:disabled){color:white;background:#2048cc}
+#tools .submit:disabled{background:#e2ebff;color:#4b6ac4}footer>div:last-child{font-size:14px;color:#596d8a;margin-top:12px;text-align:center}
+.pop{position:absolute;left:0;bottom:48px;min-width:210px;border-radius:13px;padding:8px;background:white;border:1px solid var(--line);box-shadow:0 8px 32px #26436c25;z-index:4}.pop button{display:flex;width:100%;justify-content:flex-start;gap:10px}.pop button svg:last-child{margin-left:auto}
+.pop b{display:block;padding:6px 9px;color:var(--ink)}
+aside{display:flex;flex-direction:column;width:290px;position:absolute;inset:0 auto 0 0;z-index:3;background:#f7faff;box-shadow:6px 0 22px #20365318;border-right:1px solid var(--line);padding:20px;overflow:auto}
+aside>.row{justify-content:space-between;margin-bottom:16px}#veil{position:absolute;inset:0;background:#10244224;z-index:2}aside>.primary{margin:0;width:100%}aside input{width:100%;border:1px solid var(--line);border-radius:9px;padding:7px 12px;margin:16px 0;background:white;font-size:16px}
+#list button{display:flex;justify-content:flex-start;text-align:left;font-size:16px;line-height:1.55;width:100%;padding:10px;overflow-wrap:anywhere}
+#list button span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}#list small{display:block;color:#57708b;margin:12px 10px 6px;font-size:14px}
+#threads{max-width:900px;margin:auto;padding:1px 27px 18px}.turn{padding-top:24px;overflow-wrap:anywhere}.ask{margin:0 0 24px auto;background:#e2ebff;color:#162e5c;width:fit-content;max-width:89%;padding:11px 16px;border-radius:16px 4px 16px 16px}
+.by{display:flex;align-items:center;gap:8px;font-weight:600;font-size:17px;margin-bottom:10px}.by img{width:37px}
+.answer{line-height:1.8;color:#21344f}.answer h3{font-size:1.14em;margin:8px 0;color:#132643}.answer p{margin:8px 0 14px}.answer ol{padding-left:1.3em;margin:10px 0 16px}.answer li{margin:7px 0}.answer li::marker{color:var(--blue);font-weight:600}
+details{font-size:.94em;border-block:1px solid var(--line);padding:10px 0;margin:14px 0;color:#314866}summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;color:#204ebc;font-weight:500}summary::-webkit-details-marker{display:none}summary svg:last-child{margin-left:auto}details[open] summary svg:last-child{transform:rotate(180deg)}
+details p{margin:9px 0}details small{font-size:14px;color:var(--soft)}
+.ops{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.ops button{font-size:max(15px,.88em);color:#375373;padding:5px 7px;min-height:38px}
+.related{color:#2152c9;font-size:.95em;justify-content:flex-start;text-align:left;min-height:40px;padding:0 6px}.related svg{margin-left:6px}
+table{width:100%;border-collapse:collapse;font-size:.96em;line-height:1.65}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left}th{background:#edf4ff}td:first-child{font-weight:500}
+#app:not(.full) table :is(thead,td:nth-child(3)){display:none}#app:not(.full) td:first-child{width:32%}
+#toast{position:absolute;bottom:190px;left:50%;transform:translateX(-50%);z-index:6;width:max-content;max-width:86%;color:white;background:#1d324f;padding:10px 18px;font-size:16px;border-radius:10px;pointer-events:none}
+#launch{position:fixed;right:22px;bottom:24px;background:white;color:#153971;box-shadow:0 8px 26px #29468e30;padding:9px 20px 9px 11px;border-radius:35px;font-weight:600}#launch img{width:50px}
+.full header{cursor:default}.full #hero img{width:168px}.full #welcome{max-width:660px}.full #waves{width:100%}.full #suggest{margin-top:30px}.full section{background:white}.home.full section{background:radial-gradient(ellipse 65% 55% at 50% 0%,#e1edff,transparent),linear-gradient(#f8fcff,white 85%)}
+@media(min-width:920px){.full aside{position:static;box-shadow:none}.full #veil{display:none}.full .answer{font-size:1.05em}}
+@media(max-height:858px){#hero img,.full #hero img{width:119px}#waves{height:138px}h1{font-size:25px;margin:8px 0 5px}#suggest,.full #suggest{margin-top:20px}.example{min-height:62px;padding-block:8px}#examples{gap:9px}#welcome{padding-block:16px}header{min-height:56px}textarea{height:48px}footer{padding-block:6px 10px}footer>div:last-child{margin-top:7px}}
+@media(max-width:560px){#app{width:100%;height:100dvh;inset:0;transform:none;border-radius:0}header{padding:0 8px 0 14px;gap:0;cursor:default}header i,header strong svg{display:none}header strong{font-size:17px}header button{width:37px}#welcome{padding-inline:16px}#waves{width:108%}h1{font-size:24px}#hero p{font-size:15px}footer{padding-inline:12px}#tools button{padding:0 5px;font-size:14px}#tools .submit{padding:0 12px}#threads{padding-inline:17px}.example{font-size:1em;gap:10px;padding-inline:10px}.ico{width:36px;height:36px}.full td,.full th{padding:8px;font-size:15px}.full table td:first-child{width:23%}footer>div:last-child{font-size:13px}}
+@media(max-height:714px){#hero img,.full #hero img{width:84px}#hero h1{font-size:22px}#suggest,.full #suggest{margin-top:10px}.example{min-height:54px;padding-block:6px}#composer{padding:8px 10px}textarea{height:38px}#waves{height:108px}#welcome{padding-block:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:355px){header button{width:34px}header strong{font-size:15px}header{padding-left:8px}#tools button{gap:3px;padding-inline:4px}#tools .submit{padding-inline:7px}#composer{padding:10px 7px}}
+@media(min-width:561px) and (max-height:738px){#welcome{padding-block:9px}.example{min-height:58px}#suggest,.full #suggest{margin-top:14px}}
+@media(max-width:560px){.full #hero img{width:130px}}
+</style></head>
+<body>
+<div id="app" class="home">
+<header><strong><svg width="25" height="25" viewBox="0 0 26 26" fill="#335df6"><rect x="9" y="1" width="8" height="24" rx="3"/><rect x="1" y="9" width="24" height="8" rx="3"/><path d="M13 7Q13 13 19 13Q13 13 13 19Q13 13 7 13Q13 13 13 7" fill="white"/></svg>体检智能助手</strong>
+<button data-act="new" data-i="plus" title="新建对话"></button><button data-act="history" data-i="history" title="历史对话"></button><button data-act="type" class="type" title="放大字号">字<small>+</small></button><i></i><button data-act="size" data-i="expand" title="全屏"></button><button data-act="close" data-i="x" title="收起助手"></button></header>
+<main><div id="veil" hidden data-act="history"></div><aside hidden><div class="row"><b>历史对话</b><button class="square" title="收起历史对话" data-act="history" data-i="panel"></button></div><button class="primary" data-i="plus" data-act="new">新建对话</button><input type="search" id="search" aria-label="搜索历史对话" placeholder="搜索历史对话"><div id="list"></div></aside>
+<section><div id="stream">
+<div id="welcome"><div id="hero"><svg id="waves" viewBox="0 0 540 166" preserveAspectRatio="none" aria-hidden="true"></svg><img src="assistant.svg" alt=""><h1>您好，有什么可以帮您？</h1><p>我可以帮您查规范、解读指标、整理病历信息</p></div>
+<div id="suggest"><div class="row"><span>您可以这样问</span><button data-i="shuffle" data-act="change">换一换</button></div><div id="examples"></div></div></div>
+<div id="threads" aria-live="polite" hidden></div></div>
+<footer><div id="composer"><textarea id="input" maxlength="1200" placeholder="请输入您的问题…" aria-label="输入问题"></textarea>
+<div class="row" id="tools"><button data-act="library" id="library" aria-expanded="false"></button><button data-act="sample" data-i="clip" title="添加示例附件"></button><button data-act="mic" data-i="mic" title="语音输入示例"></button><button data-act="send" class="submit" disabled>发送</button><div class="pop" hidden id="menu"></div></div></div>
+<div>AI 生成内容仅供参考，请以实际业务规范为准</div></footer>
+</section></main><div id="toast" role="status" hidden></div></div>
+<button hidden id="launch" data-act="open"><img src="assistant.svg" alt="">智能助手</button>
+<script src="app.js"></script></body></html>
